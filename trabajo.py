@@ -34,3 +34,43 @@ for df in lista_dfs:
     print(df[0].info())
     print(df[0].columns)
     print("=" * 216)
+
+
+partidos_2026 = partidos_2026.merge(
+    tournament_stages[["stage_id", "stage_name"]], how="left", on="stage_id"
+)
+
+partidos_2026 = partidos_2026.merge(
+    worldcup_venues[["venue_id", "stadium_name", "city", "country"]],
+    how="left",
+    on="venue_id",
+)
+
+partidos_2026 = partidos_2026.merge(
+    nationalteams_2026[["team_id", "team_name"]],
+    how="left",
+    left_on="home_team_id",
+    right_on="team_id",
+)
+
+partidos_2026 = partidos_2026.merge(
+    nationalteams_2026[["team_id", "team_name"]],
+    how="left",
+    left_on="away_team_id",
+    right_on="team_id",
+    suffixes=("_home", "_away"),
+)
+
+# PRORROGA
+# partidos_2026 = partidos_2026.merge(
+#     tournament_stages[["stage_id", "stage_name"]], how="left", on="stage_id"
+# )
+
+partidos = partidos_2026.merge(
+    index_referees[["referee_id", "name"]], how="left", on="referee_id"
+)
+
+partidos = partidos.set_index("match_id")
+partidos = partidos.drop_duplicates()
+print(partidos.columns)
+print(partidos.head())
