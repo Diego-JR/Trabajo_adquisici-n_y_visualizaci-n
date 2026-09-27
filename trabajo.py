@@ -72,5 +72,92 @@ partidos = partidos_2026.merge(
 
 partidos = partidos.set_index("match_id")
 partidos = partidos.drop_duplicates()
-print(partidos.columns)
-print(partidos.head())
+
+columnas_nuevas = []
+
+for columna in player_stats_2026.columns:
+    if columna not in squads_and_players_2026.columns:
+        columnas_nuevas.append(columna)
+columnas_nuevas.append("player_name")
+
+jugadores = squads_and_players_2026.merge(
+    player_stats_2026[columnas_nuevas], how="left", on="player_name"
+)
+
+jugadores = jugadores.merge(
+    nationalteams_2026[["team_id", "team_name"]], how="left", on="team_id"
+)
+
+# FALTA partidos_seleccion
+
+jugadores = jugadores.set_index("player_name")
+jugadores = jugadores.drop_duplicates()
+
+eventos = match_register_2026.merge(
+    player_stats_2026[["player_id", "player_name"]],
+    how="left",
+    on="player_id",
+)
+
+eventos = eventos.merge(
+    nationalteams_2026[["team_id", "team_name"]], how="left", on="team_id"
+)
+
+eventos = eventos.set_index("event_id")
+eventos = eventos.drop_duplicates()
+
+
+# Hacemos el drop de las columnas que no necesitamos
+# Añadir prorroga
+columnas_necesarias_partidos = [
+    "date",
+    "stage_name",
+    "stadium_name",
+    "city",
+    "country",
+    "team_name_home",
+    "team_name_away",
+    "home_score",
+    "away_score",
+    "home_penalty_score",
+    "away_penalty_score",
+    "name",
+]
+for columna in partidos.columns:
+    if columna not in columnas_necesarias_partidos:
+        partidos = partidos.drop(columna, axis=1)
+
+# Añadir partidos selección
+columnas_necesarias_jugadores = [
+    "team_name",
+    "club_team",
+    "position",
+    "market_value_eur",
+    "matches_played",
+    "minutes_played",
+    "goals",
+    "assists",
+    "shots",
+    "yellow_cards",
+    "red_cards",
+    "saves",
+    "goals_conceded",
+    "average_rating",
+]
+for columna in jugadores.columns:
+    if columna not in columnas_necesarias_jugadores:
+        jugadores = jugadores.drop(columna, axis=1)
+
+print(eventos.columns)
+
+columnas_necesarias_eventos = [
+    "minute",
+    "match_id",
+    "player_name",
+    "event_type",
+    "team_name",
+]
+
+for columna in eventos.columns:
+    if columna not in columnas_necesarias_eventos:
+        eventos = eventos.drop(columna, axis=1)
