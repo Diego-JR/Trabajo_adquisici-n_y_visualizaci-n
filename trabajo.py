@@ -12,24 +12,25 @@ partidos_2026 = pd.read_csv("matches_mundial2026.csv", sep=";")
 tournament_stages = pd.read_csv("tournament_stages.csv", sep=",")
 worldcup_venues = pd.read_csv("worldcup_venues.csv", sep=";")
 
-print(eurocopa_2001.head(3))
-print("=" * 216)
-print(match_lineups_2026.head(3))
-print("=" * 216)
-print(match_register_2026.head(3))
-print("=" * 216)
-print(nationalteams_2026.head(3))
-print("=" * 216)
-print(player_stats_2026.head(3))
-print("=" * 216)
-print(squads_and_players_2026.head(3))
-print("=" * 216)
-print(index_referees.head(3))
-print("=" * 216)
-print(matches_mundial202.head(3))
-print("=" * 216)
-print(partidos_2026.head(3))
-print("=" * 216)
-print(tournament_stages.head(3))
-print("=" * 216)
-print(worldcup_venues.head(3))
+lista_dfs = [
+    (eurocopa_2001, "eurocopa_2001"),
+    (match_lineups_2026, "match_lineups_2026"),
+    (match_register_2026, "match_register_2026"),
+    (nationalteams_2026, "nationalteams_2026"),
+    (player_stats_2026, "player_stats_2026"),
+    (squads_and_players_2026, "squads_and_players_2026"),
+    (index_referees, "index_referees"),
+    (matches_mundial202, "matches_mundial202"),
+    (partidos_2026, "partidos_2026"),
+    (tournament_stages, "tournament_stages"),
+    (worldcup_venues, "worldcup_venues"),
+]
+
+# Visualización inicial
+for df in lista_dfs:
+    print(f"Información {df[1]}:")
+    print(df[0].head(3))
+    print(df[0].dtypes)
+    print(df[0].info())
+    print(df[0].columns)
+    print("=" * 216)
