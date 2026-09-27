@@ -148,8 +148,6 @@ for columna in jugadores.columns:
     if columna not in columnas_necesarias_jugadores:
         jugadores = jugadores.drop(columna, axis=1)
 
-print(eventos.columns)
-
 columnas_necesarias_eventos = [
     "minute",
     "match_id",
@@ -161,3 +159,94 @@ columnas_necesarias_eventos = [
 for columna in eventos.columns:
     if columna not in columnas_necesarias_eventos:
         eventos = eventos.drop(columna, axis=1)
+
+partidos = partidos.rename(
+    columns={
+        "date": "fecha_partido",
+        "stage_name": "ronda",
+        "stadium_name": "estadio",
+        "city": "ciudad_partido",
+        "country": "pais_partido",
+        "team_name_home": "seleccion_local",
+        "team_name_away": "seleccion_visitante",
+        "home_score": "marcador_local",
+        "away_score": "marcador_visitante",
+        "home_penalty_score": "penalty_local",
+        "away_penalty_score": "penalty_visitante",
+        "name": "arbitro_partido",
+    }
+)
+
+jugadores = jugadores.rename(
+    columns={
+        "team_name": "seleccion_nacional",
+        "club_team": "club_jugador",
+        "position": "posicion",
+        "market_value_eur": "valor_mercado",
+        "matches_played": "partidos_jugados",
+        "minutes_played": "minutos_jugados",
+        "goals": "goles",
+        "assists": "asistencias",
+        "shots": "tiros",
+        "yellow_cards": "tarjetas_amarillas",
+        "red_cards": "tarjetas_rojas",
+        "saves": "paradas",
+        "goals_conceded": "goles_concedidos",
+        "average_rating": "calificacion_media",
+    }
+)
+
+eventos = eventos.rename(
+    columns={
+        "minute": "minuto_evento",
+        "match_id": "index_partido",
+        "player_name": "nombre_jugador",
+        "event_type": "tipo_evento",
+        "team_name": "seleccion_evento",
+    }
+)
+
+columnas_ordenadas_partidos = [
+    "fecha_partido",
+    "ronda",
+    "estadio",
+    "ciudad_partido",
+    "pais_partido",
+    "seleccion_local",
+    "seleccion_visitante",
+    "marcador_local",
+    "marcador_visitante",
+    "penalty_local",
+    "penalty_visitante",
+    "arbitro_partido",
+]
+
+partidos = partidos[columnas_ordenadas_partidos]
+
+columnas_ordenadas_jugadores = [
+    "seleccion_nacional",
+    "club_jugador",
+    "partidos_seleccion",
+    "posicion",
+    "valor_mercado",
+    "partidos_jugados",
+    "minutos_jugados",
+    "goles",
+    "asistencias",
+    "tiros",
+    "tarjetas_amarillas",
+    "tarjetas_rojas",
+    "paradas",
+    "goles_concedidos",
+    "calificacion_media",
+]
+jugadores = jugadores[columnas_ordenadas_jugadores]
+
+columnas_ordenadas_eventos = [
+    "minuto_evento",
+    "index_partido",
+    "nombre_jugador",
+    "tipo_evento",
+    "seleccion_evento",
+]
+eventos = eventos[columnas_ordenadas_eventos]
