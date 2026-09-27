@@ -205,7 +205,7 @@ eventos = eventos.rename(
         "team_name": "seleccion_evento",
     }
 )
-
+##AÑADIR COLUMNAS QUE FALTAN
 columnas_ordenadas_partidos = [
     "fecha_partido",
     "ronda",
@@ -222,11 +222,10 @@ columnas_ordenadas_partidos = [
 ]
 
 partidos = partidos[columnas_ordenadas_partidos]
-
+##AÑADIR COLUMNAS QUE FALTAN
 columnas_ordenadas_jugadores = [
     "seleccion_nacional",
     "club_jugador",
-    "partidos_seleccion",
     "posicion",
     "valor_mercado",
     "partidos_jugados",
@@ -250,3 +249,6 @@ columnas_ordenadas_eventos = [
     "seleccion_evento",
 ]
 eventos = eventos[columnas_ordenadas_eventos]
+
+
+partidos["fecha_partido"] = pd.to_datetime(partidos["fecha_partido"], errors="coerce")
