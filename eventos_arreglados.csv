@@ -17,6 +17,7 @@ event_id,minuto_evento,index_partido,nombre_jugador,tipo_evento,seleccion_evento
 16,80.0,2.0,Hyeongyu Oh,Goal,South Korea
 17,80.0,2.0,Inbeom Hwang,Assist,South Korea
 18,90.0,2.0,Gihyuk Lee,Yellow Card,South Korea
+19,55.5,3.0,Alistair William Johnston,Yellow Card,Canada
 20,21.0,3.0,Jovo Lukic,Goal,Bosnia and Herzegovina
 21,21.0,3.0,Sead Kolasinac,Assist,Bosnia and Herzegovina
 22,44.0,3.0,Ermedin Demirovic,Yellow Card,Bosnia and Herzegovina
@@ -26,6 +27,7 @@ event_id,minuto_evento,index_partido,nombre_jugador,tipo_evento,seleccion_evento
 26,78.0,3.0,Promise Oluwatobi Emmanuel David,Assist,Canada
 27,90.0,3.0,Nikola Katic,Yellow Card,Bosnia and Herzegovina
 28,7.0,4.0,Dami‡n Josue Bobadilla,Goal,USA
+29,19.0,4.0,Juan Jose Caceres,Yellow Card,Paraguay
 30,31.0,4.0,Folarin Jolaoluwa Balogun,Goal,USA
 31,31.0,4.0,Christian Mate Pulisic,Assist,USA
 32,45.0,4.0,Folarin Jolaoluwa Balogun,Goal,USA
@@ -34,8 +36,10 @@ event_id,minuto_evento,index_partido,nombre_jugador,tipo_evento,seleccion_evento
 35,59.0,4.0,Tyler Shaan Adams,Yellow Card,USA
 36,73.0,4.0,Mauricio Mauricio,Goal,Paraguay
 37,73.0,4.0,Julio Cesar Enciso,Assist,Paraguay
+38,80.5,4.0,Diego Alexander Gomez,Yellow Card,Paraguay
 39,88.0,4.0,Alex Adrian Arce,Yellow Card,Paraguay
 40,90.0,4.0,Giovanni Alejandro Reyna,Goal,USA
+41,90.0,4.0,Alexander Michael Freeman,Assist,USA
 42,90.0,4.0,Jœnior Osmar Ignacio Alonso,Yellow Card,Paraguay
 43,14.0,5.0,Ibrahim Mahmoud Abunada,Yellow Card,Qatar
 44,17.0,5.0,Breel Donald Embolo,Goal,Switzerland
@@ -55,6 +59,13 @@ event_id,minuto_evento,index_partido,nombre_jugador,tipo_evento,seleccion_evento
 58,90.0,7.0,Findlay Kenneth Curtis,Yellow Card,Scotland
 59,27.0,8.0,Nestory Irankunda,Goal,Australia
 60,27.0,8.0,Paul Michael Junior Okon-Engstler,Assist,Australia
+-5,34.375,,,,Greenland
+-5,41.75,,,,Catalonia
+-5,49.125,,,,Zanzibar
+-5,56.5,,,,Tibet
+-5,63.875,,,,Real Madrid
+-5,71.25,,,,Manchester City
+-5,78.625,,,,Bayern Munich
 62,86.0,8.0,Yunus Akgun,Yellow Card,Türkiye
 63,6.0,9.0,Felix Kalu Nmecha,Goal,Germany
 64,6.0,9.0,Florian Richard Wirtz,Assist,Germany
@@ -483,6 +494,8 @@ event_id,minuto_evento,index_partido,nombre_jugador,tipo_evento,seleccion_evento
 491,90.0,65.0,Bradley Jean-Manuel Essolisa Barcola,Assist,France
 492,4.0,66.0,Habib Mbacke Diarra,Goal,Senegal
 493,4.0,66.0,Abdoulaye Seck,Assist,Senegal
+494,21.333333333333332,66.0,Ghareeb Solaka Rebin Sulaka,Red Card,Iraq
+495,38.666666666666664,66.0,Abdoulaye Seck,Yellow Card,Senegal
 496,56.0,66.0,Ismaila Sarr,Goal,Senegal
 497,56.0,66.0,Lamine Camara,Assist,Senegal
 498,59.0,66.0,Pape Alassane Gueye,Goal,Senegal
@@ -492,6 +505,7 @@ event_id,minuto_evento,index_partido,nombre_jugador,tipo_evento,seleccion_evento
 502,75.0,66.0,Fouad Aboud Amir Alammari,Yellow Card,Iraq
 503,81.0,66.0,Pape Alassane Gueye,Yellow Card,Senegal
 504,82.0,66.0,Iliman Cheikh Baroy Ndiaye,Goal,Senegal
+505,86.0,66.0,Pape Alassane Gueye,Assist,Senegal
 506,90.0,66.0,Ghazi Salih Merchas,Yellow Card,Iraq
 507,17.0,67.0,Mahmoud Saleh Mohannad Abutaha,Yellow Card,Jordan
 508,19.0,67.0,Giovani Lo Celso,Goal,Argentina
@@ -508,7 +522,9 @@ event_id,minuto_evento,index_partido,nombre_jugador,tipo_evento,seleccion_evento
 519,45.0,68.0,Riyad Karim Mahrez,Assist,Algeria
 520,55.0,68.0,Marcel Sabitzer,Goal,Austria
 521,55.0,68.0,Nicolas Seiwald,Assist,Austria
+522,57.5,68.0,Riyad Karim Mahrez,Goal,Algeria
 523,60.0,68.0,Houssem-Eddine Chaabane Aouar,Assist,Algeria
+525,75.0,68.0,Houssem-Eddine Chaabane Aouar,Assist,Algeria
 526,90.0,68.0,Sa?a Kalajdzic,Goal,Austria
 527,90.0,68.0,Michael Gregoritsch,Assist,Austria
 528,86.0,69.0,Gustavo Adolfo Puerta,Yellow Card,Colombia
@@ -552,6 +568,7 @@ event_id,minuto_evento,index_partido,nombre_jugador,tipo_evento,seleccion_evento
 567,90.0,74.0,GUIMARAESBruno Bruno,Yellow Card,Brazil
 568,42.0,75.0,Julio Cesar Enciso,Goal,Paraguay
 569,42.0,75.0,Matias Galarza,Assist,Paraguay
+570,48.0,75.0,Kai Lukas Havertz,Goal,Germany
 571,54.0,75.0,Florian Richard Wirtz,Assist,Germany
 572,65.0,75.0,Adri‡n AndrŽs Cubas,Yellow Card,Paraguay
 573,106.0,75.0,Kai Lukas Havertz,Yellow Card,Germany
@@ -559,6 +576,8 @@ event_id,minuto_evento,index_partido,nombre_jugador,tipo_evento,seleccion_evento
 575,115.0,75.0,Jamal Musiala,Yellow Card,Germany
 576,117.0,75.0,Matias Galarza,Yellow Card,Paraguay
 577,120.0,75.0,Jœnior Osmar Ignacio Alonso,Yellow Card,Paraguay
+579,95.66666666666667,75.0,Mauricio Mauricio,Penalty Shootout Goal,Paraguay
+585,71.33333333333334,75.0,Arnaldo Antonio Sanabria,Penalty Shootout Miss,Paraguay
 590,47.0,76.0,Issa Laye Lucas Jean Diop,Yellow Card,Morocco
 591,71.0,76.0,Nathan Benjamin Ake,Yellow Card,Netherlands
 592,72.0,76.0,Cody Maths Gakpo,Goal,Netherlands
@@ -649,6 +668,7 @@ event_id,minuto_evento,index_partido,nombre_jugador,tipo_evento,seleccion_evento
 696,79.0,91.0,Andreas R¾dergŒrd Schjelderup,Assist,Norway
 697,90.0,91.0,Neymar Neymar Jr,Goal,Brazil
 698,90.0,91.0,Erling Braut Haaland,Goal,Norway
+699,45.5,91.0,Neymar Neymar Jr,Yellow Card,Brazil
 700,1.0,92.0,Declan Rice,Yellow Card,England
 701,36.0,92.0,Jude Victor William Bellingham,Goal,England
 702,36.0,92.0,Bukayo Ayoyinka Saka,Assist,England
@@ -663,7 +683,13 @@ event_id,minuto_evento,index_partido,nombre_jugador,tipo_evento,seleccion_evento
 711,69.0,92.0,Harry Edward Kane,VAR Review,England
 712,71.0,92.0,Jorge Eduardo Sanchez,Yellow Card,Mexico
 713,72.0,92.0,Nico Oreilly,Yellow Card,England
+714,77.33333333333333,92.0,Johan Felipe Vasquez,Yellow Card,Mexico
+715,82.66666666666667,92.0,Jordan Brian Henderson,Yellow Card,England
 716,88.0,93.0,Bernardo Bernardo Silva,Yellow Card,Portugal
+717,72.2,93.0,Mikel Merino,Goal,Spain
+718,56.4,93.0,Ferran Torres,Assist,Spain
+719,40.599999999999994,93.0,Renato Renato Veiga,Yellow Card,Portugal
+720,24.799999999999997,93.0,Ferran Torres,Yellow Card,Spain
 721,9.0,94.0,Charles Marc De Ketelaere,Goal,Belgium
 722,9.0,94.0,Nicolas Thierry Raskin,Assist,Belgium
 723,31.0,94.0,Malik Leon Tillman,Goal,USA
@@ -672,6 +698,7 @@ event_id,minuto_evento,index_partido,nombre_jugador,tipo_evento,seleccion_evento
 726,35.0,94.0,Weston McKennie,Yellow Card,USA
 727,57.0,94.0,Hans Vanaken,Goal,Belgium
 728,69.0,94.0,Malik Leon Tillman,Yellow Card,USA
+729,42.0,94.0,Romelu Lukaku,Goal,Belgium
 730,15.0,95.0,Ahmed Ibrahim Yasser,Goal,Egypt
 731,15.0,95.0,Hamed Mahrous Mohamed Salah,Assist,Egypt
 732,26.0,95.0,Cristian Gabriel Romero,Goal,Argentina
@@ -682,11 +709,18 @@ event_id,minuto_evento,index_partido,nombre_jugador,tipo_evento,seleccion_evento
 737,67.0,95.0,Mohamed Zaky Mostafa Zico,Goal,Egypt
 738,67.0,95.0,Yousry Fouad Haissem Hassan,Assist,Egypt
 739,90.0,95.0,Yousry Fouad Haissem Hassan,Yellow Card,Egypt
+740,82.2,95.0,Ashour Metwaly Emam,Yellow Card,Egypt
+741,74.4,95.0,Abdelaziz Mohame Mostafa,Yellow Card,Egypt
+742,66.6,95.0,Fathy Abdelhalim Hamdy Fathy,Yellow Card,Egypt
+743,58.8,95.0,Attia Fahim Marawan Attia,Yellow Card,Egypt
 744,51.0,96.0,Granit Xhaka,Yellow Card,Switzerland
 745,59.0,96.0,Denis Lemi Zakaria,Yellow Card,Switzerland
 746,60.0,96.0,Luis Javier Suarez,Yellow Card,Colombia
 747,94.0,96.0,Davinson Sanchez,Yellow Card,Colombia
 748,105.0,96.0,Miro Max Maria Muheim,Yellow Card,Switzerland
+755,93.75,96.0,Cedric Jan Itten,Penalty Shootout Goal,Switzerland
+757,82.5,96.0,Ruben Estephan Vargas,Penalty Shootout Goal,Switzerland
+758,71.25,96.0,Luis Fernando Diaz,Penalty Shootout Goal,Colombia
 759,60.0,97.0,Kylian Mbappe,Goal,France
 760,60.0,97.0,DŽsirŽ Nonka-Maho Doue,Assist,France
 761,63.0,97.0,Issa Laye Lucas Jean Diop,Yellow Card,Morocco
@@ -698,10 +732,14 @@ event_id,minuto_evento,index_partido,nombre_jugador,tipo_evento,seleccion_evento
 767,43.0,98.0,Pau Cubarsi,Yellow Card,Spain
 768,85.0,98.0,Kevin De Bruyne,Yellow Card,Belgium
 769,88.0,98.0,Mikel Merino,Goal,Spain
+770,70.66666666666667,98.0,Aymeric Laporte,Yellow Card,Spain
+771,53.333333333333336,98.0,Axel Laurent Witsel,Yellow Card,Belgium
 772,36.0,99.0,Andreas R¾dergŒrd Schjelderup,Goal,Norway
 773,36.0,99.0,Mart’n Odegaard,Assist,Norway
 774,93.0,99.0,Jude Victor William Bellingham,Goal,England
 775,117.0,99.0,Kristoffer Vassbakk Kšpp Ajer,Yellow Card,Norway
+776,81.33333333333334,99.0,Jude Victor William Bellingham,Goal,England
+777,45.66666666666667,99.0,Anthony Michael Gordon,Assist,England
 778,10.0,100.0,Alexis Mac Allister,Goal,Argentina
 779,10.0,100.0,Lionel AndrŽs Messi,Assist,Argentina
 780,44.0,100.0,Breel Donald Embolo,Yellow Card,Switzerland
@@ -714,6 +752,7 @@ event_id,minuto_evento,index_partido,nombre_jugador,tipo_evento,seleccion_evento
 787,112.0,100.0,Juli‡n Alvarez,Goal,Argentina
 788,112.0,100.0,Jose Manuel Alberto Lopez,Assist,Argentina
 789,114.0,100.0,Jose Manuel Alberto Lopez,Yellow Card,Argentina
+790,61.0,100.0,Lautaro Javier Martinez,Goal,Argentina
 791,8.0,101.0,Adrien Thibault Marie Rabiot,Yellow Card,France
 792,22.0,101.0,Lamine Yamal Yamal,VAR Review,Spain
 793,22.0,101.0,Mikel Oyarzabal,Goal,Spain
@@ -729,6 +768,8 @@ event_id,minuto_evento,index_partido,nombre_jugador,tipo_evento,seleccion_evento
 803,55.0,102.0,Morgan Elliot Rogers,Assist,England
 804,85.0,102.0,Enzo Jerem’as Fernandez,Goal,Argentina
 805,85.0,102.0,Lionel AndrŽs Messi,Assist,Argentina
+806,57.66666666666667,102.0,Lautaro Javier Martinez,Goal,Argentina
+807,30.333333333333336,102.0,Lionel AndrŽs Messi,Assist,Argentina
 808,3.0,103.0,Declan Rice,Goal,England
 809,18.0,103.0,Ezri Ngoyo Konsa,Goal,England
 810,18.0,103.0,Declan Rice,Assist,England
@@ -738,9 +779,12 @@ event_id,minuto_evento,index_partido,nombre_jugador,tipo_evento,seleccion_evento
 814,46.0,103.0,Eberechi Oluchi Eze,Assist,England
 815,48.0,103.0,Kylian Mbappe,Goal,France
 816,48.0,103.0,Michael Akpovie Olise,Assist,France
+817,51.0,103.0,Bradley Jean-Manuel Essolisa Barcola,Goal,France
 818,54.0,103.0,Kylian Mbappe,Assist,France
 819,66.0,103.0,Kylian Mbappe,Goal,France
+821,81.0,103.0,Bukayo Ayoyinka Saka,Goal,England
 822,96.0,103.0,Masour Ousmane Dembele,Goal,France
+823,97.0,103.0,Dayotchanculle Oswald Upamecano,Assist,France
 824,98.0,103.0,Jude Victor William Bellingham,Goal,England
 825,40.0,104.0,Lisandro Martinez,Yellow Card,Argentina
 826,52.0,104.0,Leandro Daniel Paredes,Yellow Card,Argentina
