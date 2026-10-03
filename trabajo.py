@@ -1,4 +1,5 @@
 import pandas as pd
+import re
 
 eurocopa_2001 = pd.read_csv("2001eurocopa_fem_stats.csv", sep=",")
 match_lineups_2026 = pd.read_csv("2026match_lineups.csv", sep=";")
@@ -88,8 +89,6 @@ jugadores = jugadores.merge(
     nationalteams_2026[["team_id", "team_name"]], how="left", on="team_id"
 )
 
-# FALTA partidos_seleccion
-
 jugadores = jugadores.set_index("player_name")
 jugadores = jugadores.drop_duplicates()
 
@@ -127,7 +126,6 @@ for columna in partidos.columns:
     if columna not in columnas_necesarias_partidos:
         partidos = partidos.drop(columna, axis=1)
 
-# Añadir partidos selección
 columnas_necesarias_jugadores = [
     "team_name",
     "club_team",
@@ -143,6 +141,7 @@ columnas_necesarias_jugadores = [
     "saves",
     "goals_conceded",
     "average_rating",
+    "caps",
 ]
 for columna in jugadores.columns:
     if columna not in columnas_necesarias_jugadores:
@@ -193,6 +192,7 @@ jugadores = jugadores.rename(
         "saves": "paradas",
         "goals_conceded": "goles_concedidos",
         "average_rating": "calificacion_media",
+        "caps": "partidos_seleccion",
     }
 )
 
@@ -222,10 +222,11 @@ columnas_ordenadas_partidos = [
 ]
 
 partidos = partidos[columnas_ordenadas_partidos]
-##AÑADIR COLUMNAS QUE FALTAN
+
 columnas_ordenadas_jugadores = [
     "seleccion_nacional",
     "club_jugador",
+    "partidos_seleccion",
     "posicion",
     "valor_mercado",
     "partidos_jugados",
@@ -251,4 +252,14 @@ columnas_ordenadas_eventos = [
 eventos = eventos[columnas_ordenadas_eventos]
 
 
+pattern_1 = re.compile(r"\d{2} (June|July) 2026")
+pattern_2 = re.compile(r"(June|July) \d{2}, 2026")
+pattern_3 = re.compile(r"\d{2}-(jun|jul)-2026")
+pattern_4 = re.compile(r"2026-\d{2}-\d{2}")
+pattern_5 = re.compile(r"\d{2}.\d{2}.2026")
+
 partidos["fecha_partido"] = pd.to_datetime(partidos["fecha_partido"], errors="coerce")
+
+partidos.to_csv("partidos_arreglados.csv")
+jugadores.to_csv("jugadores_arreglados.csv")
+eventos.to_csv("eventos_arreglados.csv")
