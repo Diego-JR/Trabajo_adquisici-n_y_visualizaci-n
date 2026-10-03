@@ -362,6 +362,14 @@ jugadores.loc[jugadores["valor_mercado"].isna(), "valor_mercado"] = jugadores.lo
 ]
 jugadores = jugadores.drop("valor_mercado_medio_seleccion", axis=1)
 
+eventos = eventos[eventos['minuto_evento'] >= 0]
+eventos = eventos[eventos['minuto_evento'] <= 120]
+print(eventos['tipo_evento'].unique())
+eventos['tipo_evento'] = eventos['tipo_evento'].replace('Review VAR','VAR Review')
+print(eventos['tipo_evento'].value_counts())
+eventos = eventos.sort_values(['index_partido', 'minuto_evento'])
+
+
 
 partidos.to_csv("partidos_arreglados.csv")
 jugadores.to_csv("jugadores_arreglados.csv")
