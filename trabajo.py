@@ -1,5 +1,6 @@
 import pandas as pd
 import re
+from sklearn.linear_model import LinearRegression
 
 eurocopa_2001 = pd.read_csv("2001eurocopa_fem_stats.csv", sep=",")
 match_lineups_2026 = pd.read_csv("2026match_lineups.csv", sep=";")
@@ -289,6 +290,8 @@ def arreglar_pattern_2(match):
 
 def arreglar_pattern_3(match):
     dia, mes, ano = match.groups()
+    if ano == "26":
+        ano = "2026"
     return f"{dia}/{convertir_mes_texto_en(mes)}/{ano}"
 
 
@@ -318,6 +321,11 @@ def arreglar_pattern_8(match):
     return f"{dia}/{convertir_mes_texto_en(mes)}/{ano}"
 
 
+def arreglar_pattern_9(match):
+    mes, dia, ano = match.groups()
+    return f"{dia}/{mes}/{ano}"
+
+
 def arreglar_fechas(row):
     if not row:
         return row
@@ -338,13 +346,17 @@ def arreglar_fechas(row):
         return pattern_7.sub(arreglar_pattern_7, row)
     elif pattern_8.search(row):
         return pattern_8.sub(arreglar_pattern_8, row)
+    elif pattern_9.search(row):
+        return pattern_9.sub(arreglar_pattern_9, row)
 
     return row
 
 
 partidos["fecha_partido"] = partidos["fecha_partido"].apply(arreglar_fechas)
 
-partidos["fecha_partido"] = pd.to_datetime(partidos["fecha_partido"], errors="coerce")
+partidos["fecha_partido"] = pd.to_datetime(
+    partidos["fecha_partido"], format="%d/%m/%Y", errors="coerce"
+)
 
 
 df_valor_mercado_seleccion = jugadores.groupby("seleccion_nacional")[
@@ -362,6 +374,28 @@ jugadores.loc[jugadores["valor_mercado"].isna(), "valor_mercado"] = jugadores.lo
 ]
 jugadores = jugadores.drop("valor_mercado_medio_seleccion", axis=1)
 
+
+def imputar_calificacion(df, mask_grupo, feature):
+    tiene_y = df["calificacion_media"].notna()
+
+    entrenar = mask_grupo & tiene_y & df[feature].notna()
+    imputar = mask_grupo & ~tiene_y
+
+    modelo = LinearRegression()
+    modelo.fit(df.loc[entrenar, [feature]], df.loc[entrenar, "calificacion_media"])
+
+    df.loc[imputar, "calificacion_media"] = modelo.predict(
+        df.loc[imputar, [feature]].fillna(0)
+    )
+
+
+es_portero = jugadores["posicion"] == "GK"
+
+imputar_calificacion(jugadores, ~es_portero, "minutos_jugados")
+imputar_calificacion(jugadores, es_portero, "paradas")
+
+jugadores["valor_mercado"] = jugadores["valor_mercado"].round(2)
+jugadores["calificacion_media"] = jugadores["calificacion_media"].round(2)
 
 partidos.to_csv("partidos_arreglados.csv")
 jugadores.to_csv("jugadores_arreglados.csv")
