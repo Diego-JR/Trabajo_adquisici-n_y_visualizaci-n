@@ -349,3 +349,14 @@ partidos["fecha_partido"] = pd.to_datetime(partidos["fecha_partido"], errors="co
 partidos.to_csv("partidos_arreglados.csv")
 jugadores.to_csv("jugadores_arreglados.csv")
 eventos.to_csv("eventos_arreglados.csv")
+
+df_valor_mercado_seleccion = jugadores.groupby('seleccion_nacional')['valor_mercado'].mean()
+df_valor_mercado_seleccion = df_valor_mercado_seleccion.reset_index()
+df_valor_mercado_seleccion = df_valor_mercado_seleccion.rename(columns={'valor_mercado': 'valor_mercado_medio_seleccion'})
+jugadores = jugadores.merge(df_valor_mercado_seleccion, on='seleccion_nacional', how='left')
+jugadores.loc[jugadores['valor_mercado'].isna(),'valor_mercado'] = jugadores.loc[jugadores['valor_mercado'].isna(),'valor_mercado_medio_seleccion']
+jugadores = jugadores.drop('valor_mercado_medio_seleccion', axis=1)
+
+
+
+
