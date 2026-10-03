@@ -2,7 +2,7 @@ match_id,fecha_partido,ronda,estadio,ciudad_partido,pais_partido,seleccion_local
 1,2026-11-06,Group Stage,Mexico City Stadium (Estadio Azteca),Mexico City,MEX,Mexico,South Africa,2,0,,,Wilton Sampaio
 2,2026-11-06,Group Stage,Guadalajara Stadium (Estadio Akron),Zapopan,MEX,South Korea,Czechia,2,1,,,Amin Omar
 3,2026-06-12,Group Stage,Toronto Stadium (BMO Field),Toronto,CAN,Canada,Bosnia and Herzegovina,1,1,,,Facundo Tello
-4,,Group Stage,Los Angeles Stadium (SoFi Stadium),Inglewood,usa,USA,Paraguay,4,1,,,Danny Makkelie
+4,2026-12-06,Group Stage,Los Angeles Stadium (SoFi Stadium),Inglewood,usa,USA,Paraguay,4,1,,,Danny Makkelie
 5,,Group Stage,Boston Stadium (Gillette Stadium),Foxborough,USA,Qatar,Switzerland,1,1,,,Saíd Martínez
 6,,Group Stage,New York New Jersey Stadium (MetLife Stadium),East Rutherford,USA,Brazil,Morocco,1,1,,,Slavko Vincic
 7,,Group Stage,Philadelphia Stadium (Lincoln Financial Field),Philadelphia,USA,Haiti,Scotland,0,1,,,Mustapha Ghorbal
@@ -78,27 +78,27 @@ match_id,fecha_partido,ronda,estadio,ciudad_partido,pais_partido,seleccion_local
 77,,Round of 32,Dallas Stadium (AT&T Stadium),Arlington,USA,Côte d'Ivoire,Norway,1,2,,,Jesús Valenzuela
 78,,Round of 32,New York New Jersey Stadium (MetLife Stadium),East Rutherford,USA,France,Sweden,3,0,,,Danny Makkelie
 79,2026-01-07,Round of 32,Mexico City Stadium (Estadio Azteca),Mexico City,MEX,Mexico,Ecuador,2,0,,,Slavko Vincic
-80,,Round of 32,Atlanta Stadium (Mercedes-Benz Stadium),Atlanta,USA,England,Congo DR,2,1,,,Adham Makhadmeh
-81,,Round of 32,Seattle Stadium (Lumen Field),Seattle,USA,Belgium,Senegal,3,2,,,Rafael Claus
-82,,Round of 32,San Francisco Bay Area Stadium (Levi's Stadium),Santa Clara,USA,USA,Bosnia and Herzegovina,2,0,,,Saíd Martínez
-83,,Round of 32,Los Angeles Stadium (SoFi Stadium),Inglewood,usa,Spain,Austria,3,0,,,Espen Eskås
-84,,Round of 32,Toronto Stadium (BMO Field),Toronto,CAN,Portugal,Croatia,2,1,,,Glenn Nyberg
+80,2026-01-07,Round of 32,Atlanta Stadium (Mercedes-Benz Stadium),Atlanta,USA,England,Congo DR,2,1,,,Adham Makhadmeh
+81,2026-02-07,Round of 32,Seattle Stadium (Lumen Field),Seattle,USA,Belgium,Senegal,3,2,,,Rafael Claus
+82,2026-02-07,Round of 32,San Francisco Bay Area Stadium (Levi's Stadium),Santa Clara,USA,USA,Bosnia and Herzegovina,2,0,,,Saíd Martínez
+83,2026-03-07,Round of 32,Los Angeles Stadium (SoFi Stadium),Inglewood,usa,Spain,Austria,3,0,,,Espen Eskås
+84,2026-03-07,Round of 32,Toronto Stadium (BMO Field),Toronto,CAN,Portugal,Croatia,2,1,,,Glenn Nyberg
 85,2026-03-07,Round of 32,Vancouver Stadium (BC Place),Vancouver,CAN,Switzerland,Algeria,2,0,,,Yael Falcón
 86,2026-04-07,Round of 32,Dallas Stadium (AT&T Stadium),Arlington,USA,Australia,Egypt,1,1,20.0,40.0,Drew Fischer
 87,2026-07-04,Round of 32,Miami Stadium (Hard Rock Stadium),Miami Gardens,USA,Argentina,Cabo Verde,3,2,,,Clément Turpin
-88,,Round of 32,Kansas City Stadium (Arrowhead Stadium),Kansas City,USA,Colombia,Ghana,1,0,,,Gustavo Tejera
-89,,Round of 16,Philadelphia Stadium (Lincoln Financial Field),Philadelphia,USA,Paraguay,France,0,1,,,Clément Turpin
+88,2026-04-07,Round of 32,Kansas City Stadium (Arrowhead Stadium),Kansas City,USA,Colombia,Ghana,1,0,,,Gustavo Tejera
+89,2026-04-07,Round of 16,Philadelphia Stadium (Lincoln Financial Field),Philadelphia,USA,Paraguay,France,0,1,,,Clément Turpin
 90,,Round of 16,Houston Stadium (NRG Stadium),Houston,USA,Canada,Morocco,0,3,,,Michael Oliver
 91,2026-05-07,Round of 16,Dallas Stadium (AT&T Stadium),Arlington,USA,Brazil,Norway,1,2,,,Ismail Elfath
-92,,Round of 16,Mexico City Stadium (Estadio Azteca),Mexico City,MEX,Mexico,England,2,3,,,Alireza Faghani
-93,,Round of 16,Miami Stadium (Hard Rock Stadium),Miami Gardens,USA,Portugal,Spain,0,1,,,Anthony Taylor
-94,,Round of 16,San Francisco Bay Area Stadium (Levi's Stadium),Santa Clara,USA,USA,Belgium,1,4,,,Adham Makhadmeh
-95,,Round of 16,Kansas City Stadium (Arrowhead Stadium),Kansas City,USA,Argentina,Egypt,3,2,,,François Letexier
-96,,Round of 16,Seattle Stadium (Lumen Field),Seattle,USA,Switzerland,Colombia,0,0,40.0,30.0,Iván Barton
+92,2026-06-07,Round of 16,Mexico City Stadium (Estadio Azteca),Mexico City,MEX,Mexico,England,2,3,,,Alireza Faghani
+93,2026-06-07,Round of 16,Miami Stadium (Hard Rock Stadium),Miami Gardens,USA,Portugal,Spain,0,1,,,Anthony Taylor
+94,2026-07-07,Round of 16,San Francisco Bay Area Stadium (Levi's Stadium),Santa Clara,USA,USA,Belgium,1,4,,,Adham Makhadmeh
+95,2026-07-07,Round of 16,Kansas City Stadium (Arrowhead Stadium),Kansas City,USA,Argentina,Egypt,3,2,,,François Letexier
+96,2026-07-07,Round of 16,Seattle Stadium (Lumen Field),Seattle,USA,Switzerland,Colombia,0,0,40.0,30.0,Iván Barton
 97,2026-09-07,Quarter-finals ,Boston Stadium (Gillette Stadium),Foxborough,USA,France,Morocco,2,0,,,Facundo Tello
 98,2026-10-07,Quarter-finals ,Los Angeles Stadium (SoFi Stadium),Inglewood,usa,Spain,Belgium,2,1,,,Michael Oliver
 99,2026-07-11,Quarter-finals ,Miami Stadium (Hard Rock Stadium),Miami Gardens,USA,Norway,England,1,2,,,Clément Turpin
-100,,Quarter-finals ,Kansas City Stadium (Arrowhead Stadium),Kansas City,USA,Argentina,Switzerland,3,1,,,João Pinheiro
+100,2026-12-07,Quarter-finals ,Kansas City Stadium (Arrowhead Stadium),Kansas City,USA,Argentina,Switzerland,3,1,,,João Pinheiro
 101,,Semi-finals,Dallas Stadium (AT&T Stadium),Arlington,USA,France,Spain,0,2,,,Iván Barton
 102,,Semi-finals,Atlanta Stadium (Mercedes-Benz Stadium),Atlanta,USA,England,Argentina,1,2,,,Ismail Elfath
 103,,Third-place match,Miami Stadium (Hard Rock Stadium),Miami Gardens,USA,France,England,4,6,,,Jesús Valenzuela

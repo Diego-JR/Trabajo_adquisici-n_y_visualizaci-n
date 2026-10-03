@@ -252,11 +252,97 @@ columnas_ordenadas_eventos = [
 eventos = eventos[columnas_ordenadas_eventos]
 
 
-pattern_1 = re.compile(r"\d{2} (June|July) 2026")
-pattern_2 = re.compile(r"(June|July) \d{2}, 2026")
-pattern_3 = re.compile(r"\d{2}-(jun|jul)-2026")
-pattern_4 = re.compile(r"2026-\d{2}-\d{2}")
-pattern_5 = re.compile(r"\d{2}.\d{2}.2026")
+pattern_1 = re.compile(r"(\d{2}) (June|July) (2026)")
+pattern_2 = re.compile(r"(June|July) (\d{2}), (2026)")
+pattern_3 = re.compile(r"(\d{2})-(jun|jul)-(\d{2,4})")
+pattern_4 = re.compile(r"(2026)-(\d{2})-(\d{2})(?:T.*)?")
+pattern_5 = re.compile(r"(\d{2})\.(\d{2})\.(2026)")
+pattern_6 = re.compile(r"(Jun|Jul) (\d{2}) (2026)")
+pattern_7 = re.compile(r"(2026)(\d{2})(\d{2})")
+pattern_8 = re.compile(r"(\d{1,2}) de (junio|julio) de (2026)")
+pattern_9 = re.compile(r"(\d{2})-(\d{2})-(2026)")
+
+
+def convertir_mes_texto_en(mes):
+    meses = {
+        "June": "06",
+        "Jun": "06",
+        "July": "07",
+        "Jul": "07",
+        "junio": "06",
+        "julio": "07",
+        "jun": "06",
+        "jul": "07",
+    }
+    return meses[mes]
+
+
+def arreglar_pattern_1(match):
+    dia, mes, ano = match.groups()
+    return f"{dia}/{convertir_mes_texto_en(mes)}/{ano}"
+
+
+def arreglar_pattern_2(match):
+    mes, dia, ano = match.groups()
+    return f"{dia}/{convertir_mes_texto_en(mes)}/{ano}"
+
+
+def arreglar_pattern_3(match):
+    dia, mes, ano = match.groups()
+    return f"{dia}/{convertir_mes_texto_en(mes)}/{ano}"
+
+
+def arreglar_pattern_4(match):
+    ano, mes, dia = match.groups()
+    return f"{dia}/{mes}/{ano}"
+
+
+def arreglar_pattern_5(match):
+    dia, mes, ano = match.groups()
+    return f"{dia}/{mes}/{ano}"
+
+
+def arreglar_pattern_6(match):
+    mes, dia, ano = match.groups()
+    return f"{dia}/{convertir_mes_texto_en(mes)}/{ano}"
+
+
+def arreglar_pattern_7(match):
+    ano, mes, dia = match.groups()
+    return f"{dia}/{mes}/{ano}"
+
+
+def arreglar_pattern_8(match):
+    dia, mes, ano = match.groups()
+    dia = dia.zfill(2)
+    return f"{dia}/{convertir_mes_texto_en(mes)}/{ano}"
+
+
+def arreglar_fechas(row):
+    if not row:
+        return row
+
+    if pattern_1.search(row):
+        return pattern_1.sub(arreglar_pattern_1, row)
+    elif pattern_2.search(row):
+        return pattern_2.sub(arreglar_pattern_2, row)
+    elif pattern_3.search(row):
+        return pattern_3.sub(arreglar_pattern_3, row)
+    elif pattern_4.search(row):
+        return pattern_4.sub(arreglar_pattern_4, row)
+    elif pattern_5.search(row):
+        return pattern_5.sub(arreglar_pattern_5, row)
+    elif pattern_6.search(row):
+        return pattern_6.sub(arreglar_pattern_6, row)
+    elif pattern_7.search(row):
+        return pattern_7.sub(arreglar_pattern_7, row)
+    elif pattern_8.search(row):
+        return pattern_8.sub(arreglar_pattern_8, row)
+
+    return row
+
+
+partidos["fecha_partido"] = partidos["fecha_partido"].apply(arreglar_fechas)
 
 partidos["fecha_partido"] = pd.to_datetime(partidos["fecha_partido"], errors="coerce")
 
