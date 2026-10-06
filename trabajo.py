@@ -374,13 +374,6 @@ jugadores.loc[jugadores["valor_mercado"].isna(), "valor_mercado"] = jugadores.lo
 ]
 jugadores = jugadores.drop("valor_mercado_medio_seleccion", axis=1)
 
-eventos = eventos[eventos['minuto_evento'] >= 0]
-eventos = eventos[eventos['minuto_evento'] <= 120]
-print(eventos['tipo_evento'].unique())
-eventos['tipo_evento'] = eventos['tipo_evento'].replace('Review VAR','VAR Review')
-print(eventos['tipo_evento'].value_counts())
-eventos = eventos.sort_values(['index_partido', 'minuto_evento'])
-
 
 
 def imputar_calificacion(df, mask_grupo, feature):
@@ -404,6 +397,22 @@ imputar_calificacion(jugadores, es_portero, "paradas")
 
 jugadores["valor_mercado"] = jugadores["valor_mercado"].round(2)
 jugadores["calificacion_media"] = jugadores["calificacion_media"].round(2)
+
+## APARTADO 4
+eventos = eventos.dropna()
+partidos['penalty_local'] = partidos['penalty_local'].fillna(0)
+partidos['penalty_local'] = partidos['penalty_local'] / 10
+
+partidos['penalty_visitante'] = partidos['penalty_visitante'].fillna(0)
+partidos['penalty_visitante'] = partidos['penalty_visitante'] / 10
+
+
+cambios = ['partidos_jugados', 'minutos_jugados', 'goles', 'asistencias', 'tiros', 'tarjetas_amarillas', 'tarjetas_rojas']
+
+for cambio in cambios:
+    jugadores[cambio] = jugadores[cambio].fillna(0)
+
+
 
 partidos.to_csv("partidos_arreglados.csv")
 jugadores.to_csv("jugadores_arreglados.csv")
