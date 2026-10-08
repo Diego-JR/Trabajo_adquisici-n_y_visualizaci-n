@@ -85,7 +85,7 @@ jugadores = squads_and_players_2026.merge(
 jugadores = jugadores.merge(
     nationalteams_2026[["team_id", "team_name"]], how="left", on="team_id"
 )
-
+nombres = jugadores["player_name"]
 jugadores = jugadores.set_index("player_name")
 jugadores = jugadores.drop_duplicates()
 
@@ -213,7 +213,7 @@ eventos = eventos.rename(
         "team_name": "seleccion_evento",
     }
 )
-##AÑADIR COLUMNAS QUE FALTAN
+
 columnas_ordenadas_partidos = [
     "fecha_partido",
     "ronda",
@@ -366,10 +366,9 @@ partidos["fecha_partido"] = pd.to_datetime(
     partidos["fecha_partido"], format="%d/%m/%Y", errors="coerce"
 )
 
-
-df_valor_mercado_seleccion = jugadores.groupby("seleccion_nacional")[
-    "valor_mercado"
-].mean()
+df_valor_mercado_seleccion = (
+    jugadores.groupby("seleccion_nacional")["valor_mercado"].mean().copy()
+)
 df_valor_mercado_seleccion = df_valor_mercado_seleccion.reset_index()
 df_valor_mercado_seleccion = df_valor_mercado_seleccion.rename(
     columns={"valor_mercado": "valor_mercado_medio_seleccion"}
@@ -381,6 +380,8 @@ jugadores.loc[jugadores["valor_mercado"].isna(), "valor_mercado"] = jugadores.lo
     jugadores["valor_mercado"].isna(), "valor_mercado_medio_seleccion"
 ]
 jugadores = jugadores.drop("valor_mercado_medio_seleccion", axis=1)
+jugadores["player_name"] = nombres
+jugadores = jugadores.set_index("player_name")
 
 
 def imputar_calificacion(df, mask_grupo, feature):
