@@ -63,10 +63,6 @@ partidos_2026 = partidos_2026.merge(
     suffixes=("_home", "_away"),
 )
 
-# PRORROGA
-# partidos_2026 = partidos_2026.merge(
-#     tournament_stages[["stage_id", "stage_name"]], how="left", on="stage_id"
-# )
 
 partidos = partidos_2026.merge(
     index_referees[["referee_id", "name"]], how="left", on="referee_id"
@@ -108,11 +104,11 @@ eventos = eventos.drop_duplicates()
 
 
 # Hacemos el drop de las columnas que no necesitamos
-# Añadir prorroga
 columnas_necesarias_partidos = [
     "date",
     "stage_name",
     "stadium_name",
+    "result_type",
     "city",
     "country",
     "team_name_home",
@@ -126,6 +122,16 @@ columnas_necesarias_partidos = [
 for columna in partidos.columns:
     if columna not in columnas_necesarias_partidos:
         partidos = partidos.drop(columna, axis=1)
+
+
+def hay_prorroga(row):
+    if row == "Regular":
+        return "No"
+    else:
+        return "Sí"
+
+
+partidos["result_type"] = partidos["result_type"].apply(hay_prorroga)
 
 columnas_necesarias_jugadores = [
     "team_name",
@@ -174,6 +180,7 @@ partidos = partidos.rename(
         "home_penalty_score": "penalty_local",
         "away_penalty_score": "penalty_visitante",
         "name": "arbitro_partido",
+        "result_type": "prorroga",
     }
 )
 
@@ -217,6 +224,7 @@ columnas_ordenadas_partidos = [
     "seleccion_visitante",
     "marcador_local",
     "marcador_visitante",
+    "prorroga",
     "penalty_local",
     "penalty_visitante",
     "arbitro_partido",
@@ -375,7 +383,6 @@ jugadores.loc[jugadores["valor_mercado"].isna(), "valor_mercado"] = jugadores.lo
 jugadores = jugadores.drop("valor_mercado_medio_seleccion", axis=1)
 
 
-
 def imputar_calificacion(df, mask_grupo, feature):
     tiene_y = df["calificacion_media"].notna()
 
@@ -400,20 +407,27 @@ jugadores["calificacion_media"] = jugadores["calificacion_media"].round(2)
 
 ## APARTADO 4
 eventos = eventos.dropna()
-partidos['penalty_local'] = partidos['penalty_local'].fillna(0)
-partidos['penalty_local'] = partidos['penalty_local'] / 10
+partidos["penalty_local"] = partidos["penalty_local"].fillna(0)
+partidos["penalty_local"] = partidos["penalty_local"] / 10
 
-partidos['penalty_visitante'] = partidos['penalty_visitante'].fillna(0)
-partidos['penalty_visitante'] = partidos['penalty_visitante'] / 10
+partidos["penalty_visitante"] = partidos["penalty_visitante"].fillna(0)
+partidos["penalty_visitante"] = partidos["penalty_visitante"] / 10
 
 
-cambios = ['partidos_jugados', 'minutos_jugados', 'goles', 'asistencias', 'tiros', 'tarjetas_amarillas', 'tarjetas_rojas']
+cambios = [
+    "partidos_jugados",
+    "minutos_jugados",
+    "goles",
+    "asistencias",
+    "tiros",
+    "tarjetas_amarillas",
+    "tarjetas_rojas",
+]
 
 for cambio in cambios:
     jugadores[cambio] = jugadores[cambio].fillna(0)
 
 
-
-partidos.to_csv("partidos_arreglados.csv")
-jugadores.to_csv("jugadores_arreglados.csv")
-eventos.to_csv("eventos_arreglados.csv")
+partidos.to_excel("partidosWC26.xlsx")
+eventos.to_excel("eventosWC26.xlsx")
+jugadores.to_excel("jugadoresWC2026.xlsx")
