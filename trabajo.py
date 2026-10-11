@@ -406,6 +406,8 @@ imputar_calificacion(jugadores, es_portero, "paradas")
 jugadores["valor_mercado"] = jugadores["valor_mercado"].round(2)
 jugadores["calificacion_media"] = jugadores["calificacion_media"].round(2)
 
+partidos["fecha_partido"] = partidos["fecha_partido"].dt.date
+
 ## APARTADO 4
 eventos = eventos.dropna()
 partidos["penalty_local"] = partidos["penalty_local"].fillna(0)
