@@ -85,8 +85,6 @@ jugadores = squads_and_players_2026.merge(
 jugadores = jugadores.merge(
     nationalteams_2026[["team_id", "team_name"]], how="left", on="team_id"
 )
-nombres = jugadores["player_name"]
-jugadores = jugadores.set_index("player_name")
 jugadores = jugadores.drop_duplicates()
 
 eventos = match_register_2026.merge(
@@ -134,6 +132,7 @@ def hay_prorroga(row):
 partidos["result_type"] = partidos["result_type"].apply(hay_prorroga)
 
 columnas_necesarias_jugadores = [
+    "player_name",
     "team_name",
     "club_team",
     "position",
@@ -233,6 +232,7 @@ columnas_ordenadas_partidos = [
 partidos = partidos[columnas_ordenadas_partidos]
 
 columnas_ordenadas_jugadores = [
+    "player_name",
     "seleccion_nacional",
     "club_jugador",
     "partidos_seleccion",
@@ -380,7 +380,6 @@ jugadores.loc[jugadores["valor_mercado"].isna(), "valor_mercado"] = jugadores.lo
     jugadores["valor_mercado"].isna(), "valor_mercado_medio_seleccion"
 ]
 jugadores = jugadores.drop("valor_mercado_medio_seleccion", axis=1)
-jugadores["player_name"] = nombres
 jugadores = jugadores.set_index("player_name")
 
 
