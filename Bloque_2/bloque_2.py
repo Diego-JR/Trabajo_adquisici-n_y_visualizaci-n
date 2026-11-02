@@ -59,31 +59,43 @@ with tabla_1:
     st.plotly_chart(barras, width="stretch")
 
     # Mapa de calor
-    st.header('Mapa de calor')
+    st.header("Mapa de calor")
     columna1, columna2 = st.columns(2)
     tipo_eleccion = columna1.multiselect(
-        'Evento',
-        eventos['tipo_evento'].unique(),
-        default = ['Goal'])
+        "Evento", eventos["tipo_evento"].unique(), default=["Goal"]
+    )
 
     ronda = columna2.multiselect(
-        'Rondas', 
-        eventos['ronda'],
-        default=['Group Stage'])
+        "Rondas", eventos["ronda"].unique(), default=["Group Stage"]
+    )
 
-    ev = eventos[eventos["tipo_evento"].isin(tipo_eleccion) & eventos["ronda"].isin(ronda) & (eventos["minuto_evento"] < 121)]
+    ev = eventos[
+        eventos["tipo_evento"].isin(tipo_eleccion)
+        & eventos["ronda"].isin(ronda)
+        & (eventos["minuto_evento"] < 121)
+    ]
     fig = px.density_heatmap(
         ev,
         x="minuto_evento",
         y="tipo_evento",
         nbinsx=24,
+        text_auto=".2f",
         color_continuous_scale="YlOrRd",
-        labels={"minuto_evento": "Minuto (franjas de 5')", "tipo_evento": "Evento"})
+        labels={"minuto_evento": "Minuto (franjas de 5')", "tipo_evento": "Evento"},
+    )
     st.plotly_chart(fig, width="stretch")
 
-    goles = eventos[(eventos["tipo_evento"] == "Goal") & eventos["ronda"].isin(ronda)]["minuto_evento"]
-    franjas = pd.cut(goles, bins=range(0, 125, 15), include_lowest=True).value_counts().sort_index()
-    st.write(f"**Franja de 15' con más goles:** {franjas.idxmax()} ({franjas.max()} goles)")
+    goles = eventos[(eventos["tipo_evento"] == "Goal") & eventos["ronda"].isin(ronda)][
+        "minuto_evento"
+    ]
+    franjas = (
+        pd.cut(goles, bins=range(0, 125, 15), include_lowest=True)
+        .value_counts()
+        .sort_index()
+    )
+    st.write(
+        f"**Franja de 15' con más goles:** {franjas.idxmax()} ({franjas.max()} goles)"
+    )
     m1, m2, m3 = st.columns(3)
     m1.metric("Goles 1ª parte (≤45')", int((goles <= 45).sum()))
     m2.metric("Goles 2ª parte (46'-90')", int(((goles > 45) & (goles <= 90)).sum()))
@@ -166,6 +178,7 @@ with tabla_2:
         },
     )
     st.plotly_chart(dispersion, width="stretch")
+    st.write("")
 
     # Métricas por minuto
     st.header('Métricas por minuto, top 15')
@@ -200,3 +213,37 @@ with tabla_2:
     top_valor = set(metricas.nlargest(15, "valor_mercado")["nombre_jugador"])
     st.write(f"Jugadores en común entre el Top 15 de rendimiento y el Top 15 de valor de mercado: "
              f"**{len(top_valor & set(top['nombre_jugador']))}**")
+    # Gráfico de burbujas
+    st.header("Relación minutos jugados, calificación y valor mercado")
+    c1, c2 = st.columns(2)
+    sel = c1.multiselect(
+        "Seleccion",
+        sorted(set(partidos["seleccion_local"]) | set(partidos["seleccion_visitante"])),
+        key="seleccion_6",
+    )
+    posicion = c2.multiselect(
+        "Posicion",
+        jugadores["posicion"].unique(),
+        default=jugadores["posicion"].unique(),
+        key="posiciones_6",
+    )
+    burbs = jugadores[
+        (jugadores["minutos_jugados"] > 0) & jugadores["posicion"].isin(pos)
+    ].copy()
+    if sel:
+        burbs = burbs[burbs["seleccion_nacional"].isin(sel)]
+    burbs["goleador"] = "No ha marcado"
+    burbs.loc[burbs["goles"] > 0, "goleador"] = "Ha marcado"
+    fig = px.scatter(
+        burbs,
+        x="minutos_jugados",
+        y="calificacion_media",
+        size="valor_mercado",
+        color="goleador",
+        hover_name="nombre_jugador",
+        hover_data=["seleccion_nacional", "posicion", "goles"],
+        color_discrete_map={"Ha marcado": "red", "No ha marcado": "lightgray"},
+        size_max=40,
+        opacity=0.5,
+    )
+    st.plotly_chart(fig, width="stretch")
