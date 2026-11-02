@@ -58,6 +58,7 @@ with tabla_1:
     barras.update_traces(width=1)
     st.plotly_chart(barras, width="stretch")
 
+
     # Heatmap
 
     # Gráfico circular
@@ -137,3 +138,6 @@ with tabla_2:
         },
     )
     st.plotly_chart(dispersion, width="stretch")
+=======
+    
+>>>>>>> 7196faa2588b7fedda40cbcd4793999ef806b190
