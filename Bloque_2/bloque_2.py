@@ -95,3 +95,45 @@ with tabla_1:
     )
     circulo.update_traces(textinfo="label+value")
     st.plotly_chart(circulo, width="stretch")
+
+
+with tabla_2:
+    # Gráfico de dispersión
+    st.header("Valor mercado vs calificación media (más de 180 minutos)")
+    c1, c2, c3 = st.columns(3)
+    selec = c1.multiselect(
+        "Selección",
+        sorted(set(partidos["seleccion_local"]) | set(partidos["seleccion_visitante"])),
+    )
+    pos = c2.multiselect(
+        "Posicion",
+        jugadores["posicion"].unique(),
+        default=jugadores["posicion"].unique(),
+    )
+    par_jug = c3.slider(
+        "Partidos jugados",
+        0,
+        jugadores["partidos_jugados"].max(),
+        (0, jugadores["partidos_jugados"].max()),
+    )
+    jug_val = jugadores[
+        (jugadores["minutos_jugados"] >= 180)
+        & jugadores["posicion"].isin(pos)
+        & jugadores["partidos_jugados"].between(par_jug[0], par_jug[1])
+    ]
+    if selec:
+        jug_val = jug_val[jug_val["seleccion_nacional"].isin(selec)]
+    dispersion = px.scatter(
+        jug_val,
+        x="valor_mercado",
+        y="calificacion_media",
+        color="posicion",
+        log_x=True,
+        hover_name="nombre_jugador",
+        hover_data=["seleccion_nacional", "partidos_jugados"],
+        labels={
+            "valor_mercado": "Valor de mercado (M€)",
+            "calificacion_media": "Calificación media",
+        },
+    )
+    st.plotly_chart(dispersion, width="stretch")
