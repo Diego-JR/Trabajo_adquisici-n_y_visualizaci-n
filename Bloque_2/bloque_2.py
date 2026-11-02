@@ -58,7 +58,6 @@ with tabla_1:
     barras.update_traces(width=1)
     st.plotly_chart(barras, width="stretch")
 
-
     # Mapa de calor
     st.header('Mapa de calor')
     columna1, columna2 = st.columns(2)
@@ -168,3 +167,36 @@ with tabla_2:
     )
     st.plotly_chart(dispersion, width="stretch")
 
+    # Métricas por minuto
+    st.header('Métricas por minuto, top 15')
+    jugadores["rank_valor"] = jugadores["valor_mercado"].rank(ascending=False, method="min").astype(int)
+    metricas = jugadores[jugadores["minutos_jugados"]].copy()
+    mins = metricas["minutos_jugados"]
+    metricas["goles_min"] = metricas["goles"] / mins
+    metricas["goles_asist_min"] = (metricas["goles"] + metricas["asistencias"]) / mins
+    metricas["asist_min"] = metricas["asistencias"] / mins
+    metricas["goles_concedidos_min"] = metricas["goles_concedidos"] / mins
+    metricas["amarillas_min"] = metricas["tarjetas_amarillas"] / mins
+    metricas["rojas_min"] = metricas["tarjetas_rojas"] / mins
+    def normalizar(s):
+        return (s - s.min()) / (s.max() - s.min())
+    metricas["agregada"] = (0.30 * normalizar(metricas["goles_min"]) + 0.20 * normalizar(metricas["goles_asist_min"]) + 0.15 * normalizar(metricas["asist_min"])
+                     - 0.15 * normalizar(metricas["goles_concedidos_min"]) - 0.15 * normalizar(metricas["amarillas_min"])
+                     - 0.20 * normalizar(metricas["rojas_min"]))
+    metrica = st.selectbox("Métrica", ["agregada", "goles_min", "goles_asist_min", "asist_min",
+                                       "goles_concedidos_min", "amarillas_min", "rojas_min"])
+    if metrica in ["goles_concedidos_min", "amarillas_min", "rojas_min"]:
+        if metrica == "goles_concedidos_min":
+            metricas = metricas[metricas["posicion"] == "Portero"] 
+        top = metricas.sort_values([metrica, "minutos_jugados"], ascending=[True, False]).head(15)
+    else:
+        top = metricas.sort_values(metrica, ascending=False).head(15)
+    top = top.iloc[::-1]
+    top["texto"] = top["rank_valor"].astype(str) + "º en valor"
+    fig = px.bar(top, x=metrica, y="nombre_jugador", orientation="h", text="texto", color="valor_mercado",
+                 hover_data=["seleccion_nacional", "minutos_jugados"], title=f"Top 15 · {metrica}")
+    fig.update_layout(height=600)
+    st.plotly_chart(fig, width="stretch")
+    top_valor = set(metricas.nlargest(15, "valor_mercado")["nombre_jugador"])
+    st.write(f"Jugadores en común entre el Top 15 de rendimiento y el Top 15 de valor de mercado: "
+             f"**{len(top_valor & set(top['nombre_jugador']))}**")
