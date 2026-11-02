@@ -57,3 +57,41 @@ with tabla_1:
     )
     barras.update_traces(width=1)
     st.plotly_chart(barras, width="stretch")
+
+    # Heatmap
+
+    # Gráfico circular
+    st.header("Eventos a favor y en contra de selecciones")
+    seleccion = st.selectbox(
+        "Selección",
+        sorted(set(partidos["seleccion_local"]) | set(partidos["seleccion_visitante"])),
+    )
+    partidos_seleccion = partidos[
+        (partidos["seleccion_local"] == seleccion)
+        | (partidos["seleccion_visitante"] == seleccion)
+    ]
+    eventos_seleccion = eventos[
+        eventos["index_partido"].isin(partidos_seleccion["index_partido"])
+    ]
+    positivo = eventos_seleccion["tipo_evento"].isin(
+        ["Goal", "Assist", "Penalty Shootout Goal"]
+    )
+
+    propio = eventos_seleccion["seleccion_evento"] == seleccion
+    eventos_seleccion["lado"] = "En contra"
+    eventos_seleccion.loc[positivo == propio, "lado"] = "A favor"
+    eventos_seleccion.loc[eventos_seleccion["tipo_evento"] == "VAR Review", "lado"] = (
+        "Neutro"
+    )
+    eventos_seleccion["detalle"] = (
+        eventos_seleccion["lado"] + ": " + eventos_seleccion["tipo_evento"]
+    )
+    eventos_seleccion = eventos_seleccion.sort_values("detalle")
+    circulo = px.pie(
+        data_frame=eventos_seleccion,
+        names="detalle",
+        color="lado",
+        color_discrete_map={"A favor": "green", "En contra": "red", "Neutro": "gray"},
+    )
+    circulo.update_traces(textinfo="label+value")
+    st.plotly_chart(circulo, width="stretch")
