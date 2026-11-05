@@ -134,7 +134,11 @@ with tabla_1:
         color="lado",
         color_discrete_map={"A favor": "green", "En contra": "red", "Neutro": "gray"},
     )
-    circulo.update_traces(textinfo="label+value")
+    circulo.update_traces(
+        textinfo="label+value",
+        sort=False,
+        marker=dict(line=dict(color="black", width=2)),
+    )
     st.plotly_chart(circulo, width="stretch")
 
 
@@ -301,18 +305,51 @@ with tabla_3:
     # Gráfico intervención arbitral
     puntos = {"Yellow Card": 1, "Red Card": 3, "VAR Review": 1, "Goal": 0.2}
     eventos["puntos"] = eventos["tipo_evento"].map(puntos).fillna(0)
-    partidos["indice_arbitral"] = partidos["index_partido"].map(eventos.groupby("index_partido")["puntos"].sum()).fillna(0)
-    st.header('Índice de intervención arbitral')
-    st.caption('Valores de referencia: Amarilla = 1, Roja = 3, VAR = 1, Gol = 0.2')
-    columna1, columna2 = st.columns(2)
-    rondas_a8 = c1.multiselect('Ronda', partidos['ronda'].unique(), default = 'Final' )
-    equipos = c2.multiselect('Selección', sorted(set(partidos["seleccion_local"]) | set(partidos["seleccion_visitante"])))
-    p = partidos[partidos['ronda'].isin(rondas_a8)]
-    media = p.groupby("arbitro_partido")["indice_arbitral"].mean().sort_values().reset_index()
-    fig = px.scatter(p, x="indice_arbitral", y="arbitro_partido", hover_name="etiqueta",
-                     labels={"indice_arbitral": "Índice de intervención", "arbitro_partido": "Árbitro"})
-    
-    fig.add_scatter(x=media["indice_arbitral"], y=media["arbitro_partido"], mode="markers", name="Media",
-                    marker=dict(symbol='circle', size=12, color="red"))
+    partidos["indice_arbitral"] = (
+        partidos["index_partido"]
+        .map(eventos.groupby("index_partido")["puntos"].sum())
+        .fillna(0)
+    )
+    st.header("Índice de intervención arbitral")
+    st.caption("Valores de referencia: Amarilla = 1, Roja = 3, VAR = 1, Gol = 0.2")
+    c1, c2 = st.columns(2)
+    rondas_a8 = c1.multiselect(
+        "Ronda", partidos["ronda"].unique(), default="Final", key="rondas_8"
+    )
+    equipos = c2.multiselect(
+        "Selección",
+        sorted(set(partidos["seleccion_local"]) | set(partidos["seleccion_visitante"])),
+        key="equipos8",
+    )
+    p = partidos[partidos["ronda"].isin(rondas_a8)]
+    if equipos:
+        p = p[
+            p["seleccion_local"].isin(equipos) | p["seleccion_visitante"].isin(equipos)
+        ]
+    media = (
+        p.groupby("arbitro_partido")["indice_arbitral"]
+        .mean()
+        .sort_values()
+        .reset_index()
+    )
+
+    fig = px.scatter(
+        p,
+        x="indice_arbitral",
+        y="arbitro_partido",
+        hover_name="nombre_partido",
+        labels={
+            "indice_arbitral": "Índice de intervención",
+            "arbitro_partido": "Árbitro",
+        },
+    )
+
+    fig.add_scatter(
+        x=media["indice_arbitral"],
+        y=media["arbitro_partido"],
+        mode="markers",
+        name="Media",
+        marker=dict(symbol="circle", size=12, color="red"),
+    )
     fig.update_layout(height=max(400, 25 * len(media)))
     st.plotly_chart(fig, width="stretch")
