@@ -181,9 +181,11 @@ with tabla_2:
     st.write("")
 
     # Métricas por minuto
-    st.header('Métricas por minuto, top 15')
-    jugadores["rank_valor"] = jugadores["valor_mercado"].rank(ascending=False, method="min").astype(int)
-    metricas = jugadores[jugadores["minutos_jugados"]].copy()
+    st.header("Métricas por minuto, top 15")
+    jugadores["rank_valor"] = (
+        jugadores["valor_mercado"].rank(ascending=False, method="min").astype(int)
+    )
+    metricas = jugadores.copy()
     mins = metricas["minutos_jugados"]
     metricas["goles_min"] = metricas["goles"] / mins
     metricas["goles_asist_min"] = (metricas["goles"] + metricas["asistencias"]) / mins
@@ -191,28 +193,57 @@ with tabla_2:
     metricas["goles_concedidos_min"] = metricas["goles_concedidos"] / mins
     metricas["amarillas_min"] = metricas["tarjetas_amarillas"] / mins
     metricas["rojas_min"] = metricas["tarjetas_rojas"] / mins
+
     def normalizar(s):
         return (s - s.min()) / (s.max() - s.min())
-    metricas["agregada"] = (0.30 * normalizar(metricas["goles_min"]) + 0.20 * normalizar(metricas["goles_asist_min"]) + 0.15 * normalizar(metricas["asist_min"])
-                     - 0.15 * normalizar(metricas["goles_concedidos_min"]) - 0.15 * normalizar(metricas["amarillas_min"])
-                     - 0.20 * normalizar(metricas["rojas_min"]))
-    metrica = st.selectbox("Métrica", ["agregada", "goles_min", "goles_asist_min", "asist_min",
-                                       "goles_concedidos_min", "amarillas_min", "rojas_min"])
+
+    metricas["agregada"] = (
+        0.30 * normalizar(metricas["goles_min"])
+        + 0.20 * normalizar(metricas["goles_asist_min"])
+        + 0.15 * normalizar(metricas["asist_min"])
+        - 0.15 * normalizar(metricas["goles_concedidos_min"])
+        - 0.15 * normalizar(metricas["amarillas_min"])
+        - 0.20 * normalizar(metricas["rojas_min"])
+    )
+    metrica = st.selectbox(
+        "Métrica",
+        [
+            "agregada",
+            "goles_min",
+            "goles_asist_min",
+            "asist_min",
+            "goles_concedidos_min",
+            "amarillas_min",
+            "rojas_min",
+        ],
+    )
     if metrica in ["goles_concedidos_min", "amarillas_min", "rojas_min"]:
         if metrica == "goles_concedidos_min":
-            metricas = metricas[metricas["posicion"] == "Portero"] 
-        top = metricas.sort_values([metrica, "minutos_jugados"], ascending=[True, False]).head(15)
+            metricas = metricas[metricas["posicion"] == "Portero"]
+        top = metricas.sort_values(
+            [metrica, "minutos_jugados"], ascending=[True, False]
+        ).head(15)
     else:
         top = metricas.sort_values(metrica, ascending=False).head(15)
     top = top.iloc[::-1]
     top["texto"] = top["rank_valor"].astype(str) + "º en valor"
-    fig = px.bar(top, x=metrica, y="nombre_jugador", orientation="h", text="texto", color="valor_mercado",
-                 hover_data=["seleccion_nacional", "minutos_jugados"], title=f"Top 15 · {metrica}")
+    fig = px.bar(
+        top,
+        x=metrica,
+        y="nombre_jugador",
+        orientation="h",
+        text="texto",
+        color="valor_mercado",
+        hover_data=["seleccion_nacional", "minutos_jugados"],
+        title=f"Top 15 · {metrica}",
+    )
     fig.update_layout(height=600)
     st.plotly_chart(fig, width="stretch")
     top_valor = set(metricas.nlargest(15, "valor_mercado")["nombre_jugador"])
-    st.write(f"Jugadores en común entre el Top 15 de rendimiento y el Top 15 de valor de mercado: "
-             f"**{len(top_valor & set(top['nombre_jugador']))}**")
+    st.write(
+        f"Jugadores en común entre el Top 15 de rendimiento y el Top 15 de valor de mercado: "
+        f"**{len(top_valor & set(top['nombre_jugador']))}**"
+    )
     # Gráfico de burbujas
     st.header("Relación minutos jugados, calificación y valor mercado")
     c1, c2 = st.columns(2)
@@ -247,3 +278,22 @@ with tabla_2:
         opacity=0.5,
     )
     st.plotly_chart(fig, width="stretch")
+
+with tabla_3:
+    # Gráfico de cajas
+    st.header("Número de tarjetas por partido")
+    tarjetas = (
+        eventos[eventos["tipo_evento"].isin(["Yellow Card", "Red Card"])]
+        .groupby("index_partido")
+        .size()
+    )
+    partidos["tarjetas"] = partidos["index_partido"].map(tarjetas).fillna(0)
+    cajas = px.box(
+        data_frame=partidos,
+        x="ronda",
+        y="tarjetas",
+        hover_name="nombre_partido",
+        category_orders={"ronda": partidos["ronda"].unique()},
+        labels={"tarjetas": "Targetas por partido"},
+    )
+    st.plotly_chart(cajas, width="stretch")
