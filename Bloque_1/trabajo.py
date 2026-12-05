@@ -76,10 +76,10 @@ columnas_nuevas = []
 for columna in player_stats_2026.columns:
     if columna not in squads_and_players_2026.columns:
         columnas_nuevas.append(columna)
-columnas_nuevas.append("player_name")
+print(player_stats_2026.head())
 
 jugadores = squads_and_players_2026.merge(
-    player_stats_2026[columnas_nuevas], how="left", on="player_name"
+    player_stats_2026[["player_id"] + columnas_nuevas], how="left", on="player_id"
 )
 
 jugadores = jugadores.merge(
@@ -380,27 +380,38 @@ jugadores.loc[jugadores["valor_mercado"].isna(), "valor_mercado"] = jugadores.lo
     jugadores["valor_mercado"].isna(), "valor_mercado_medio_seleccion"
 ]
 jugadores = jugadores.drop("valor_mercado_medio_seleccion", axis=1)
-jugadores = jugadores.set_index("player_name")
+jugadores = jugadores.rename(columns={"player_name": "nombre_jugador"})
+jugadores = jugadores.set_index("nombre_jugador")
 
 
 def imputar_calificacion(df, mask_grupo, feature):
     tiene_y = df["calificacion_media"].notna()
 
-    entrenar = mask_grupo & tiene_y & df[feature].notna()
+    entrenar = mask_grupo & tiene_y & df[feature].notna().all(axis=1)
     imputar = mask_grupo & ~tiene_y
 
     modelo = LinearRegression()
-    modelo.fit(df.loc[entrenar, [feature]], df.loc[entrenar, "calificacion_media"])
+    modelo.fit(df.loc[entrenar, feature], df.loc[entrenar, "calificacion_media"])
 
     df.loc[imputar, "calificacion_media"] = modelo.predict(
-        df.loc[imputar, [feature]].fillna(0)
+        df.loc[imputar, feature].fillna(0)
     )
 
 
 es_portero = jugadores["posicion"] == "GK"
 
-imputar_calificacion(jugadores, ~es_portero, "minutos_jugados")
-imputar_calificacion(jugadores, es_portero, "paradas")
+imputar_calificacion(
+    jugadores,
+    ~es_portero,
+    ["minutos_jugados", "goles", "asistencias", "tarjetas_amarillas", "tarjetas_rojas"],
+)
+imputar_calificacion(
+    jugadores,
+    es_portero,
+    ["paradas", "minutos_jugados", "goles_concedidos", "tarjetas_rojas"],
+)
+# Para jugadores no se usan paradas ni goles concedidos, ya que noo tiene sentido
+# De la misma manera, para los porteros no se usan goles ni asistencias ni tarjetas amarilla, ya que una amarilla en un portero apenas influye.
 
 jugadores["valor_mercado"] = jugadores["valor_mercado"].round(2)
 jugadores["calificacion_media"] = jugadores["calificacion_media"].round(2)
@@ -408,7 +419,6 @@ jugadores["calificacion_media"] = jugadores["calificacion_media"].round(2)
 partidos["fecha_partido"] = partidos["fecha_partido"].dt.date
 
 ## APARTADO 4
-eventos = eventos.dropna()
 partidos["penalty_local"] = partidos["penalty_local"].fillna(0)
 partidos["penalty_local"] = partidos["penalty_local"] / 10
 
@@ -429,6 +439,8 @@ cambios = [
 for cambio in cambios:
     jugadores[cambio] = jugadores[cambio].fillna(0)
 
+mask_eventos = (eventos["minuto_evento"] >= 0) & (eventos["minuto_evento"] < 121)
+eventos = eventos[mask_eventos]
 
 partidos.to_excel("partidosWC26.xlsx")
 eventos.to_excel("eventosWC26.xlsx")
